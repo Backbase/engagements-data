@@ -1,0 +1,4 @@
+{
+  "title": "Bank Guarantee expired",
+  "body": "Hi {{{user.preferredName}}}, your Bank Guarantee {{event.bgReference}} has expired."
+}

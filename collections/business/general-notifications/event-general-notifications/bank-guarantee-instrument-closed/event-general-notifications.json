@@ -1,0 +1,34 @@
+{
+  "eventClassName": "com.backbase.lending.tradefinance.bankguarantee.event.spec.v1.BankGuaranteeInstrumentClosedEvent",
+  "id": "bank-guarantee-instrument-closed",
+  "eventBusinessName": "Bank Guarantee Instrument Closed",
+  "recipientType": "internal",
+  "extractor": "#this['contributorsIds']",
+  "serviceAgreementExtractor": "#this['serviceAgreementId']",
+  "generalNotifications": [
+    {
+      "id": "bank-guarantee-instrument-closed",
+      "name": "Bank Guarantee Instrument Closed",
+      "userPreferenceEnabled": false,
+      "manageable": false,
+      "deliveryOptions": [
+        {
+          "channel": "in-app-notification",
+          "channelSettings": "/bank-guarantee-instrument-closed/in-app-notification/in-app_channel-settings.json",
+          "isEnabledByDefault": true,
+          "isManageableByUser": false,
+          "routeInfo": {
+            "whereTo": "bank-guarantee-view",
+            "data": "{\"serviceAgreementId\":\"{{serviceAgreementId}}\",\"id\":\"{{event.applicationId}}\"}"
+          },
+          "engagementTemplates": [
+            {
+              "path": "/bank-guarantee-instrument-closed/in-app-notification/en_US/engagement-template.json",
+              "locale": "en_US"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

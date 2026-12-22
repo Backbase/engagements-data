@@ -1,0 +1,34 @@
+{
+  "eventClassName": "com.backbase.lending.tradefinance.bankguarantee.event.spec.v1.BankGuaranteeInstrumentIssuedEvent",
+  "id": "bank-guarantee-instrument-issued",
+  "eventBusinessName": "Bank Guarantee Instrument Issued",
+  "recipientType": "internal",
+  "extractor": "#this['contributorsIds']",
+  "serviceAgreementExtractor": "#this['serviceAgreementId']",
+  "generalNotifications": [
+    {
+      "id": "bank-guarantee-instrument-issued",
+      "name": "Bank Guarantee Instrument Issued",
+      "userPreferenceEnabled": false,
+      "manageable": false,
+      "deliveryOptions": [
+        {
+          "channel": "in-app-notification",
+          "channelSettings": "/bank-guarantee-instrument-issued/in-app-notification/in-app_channel-settings.json",
+          "isEnabledByDefault": true,
+          "isManageableByUser": false,
+          "routeInfo": {
+            "whereTo": "bank-guarantee-view",
+            "data": "{\"serviceAgreementId\":\"{{serviceAgreementId}}\",\"id\":\"{{event.applicationId}}\"}"
+          },
+          "engagementTemplates": [
+            {
+              "path": "/bank-guarantee-instrument-issued/in-app-notification/en_US/engagement-template.json",
+              "locale": "en_US"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "eventClassName": "com.backbase.lending.tradefinance.bankguarantee.event.spec.v1.BankGuaranteeInstrumentExpiredEvent",
+  "id": "bank-guarantee-instrument-expired",
+  "eventBusinessName": "Bank Guarantee Instrument Expired",
+  "recipientType": "internal",
+  "extractor": "#this['contributorsIds']",
+  "serviceAgreementExtractor": "#this['serviceAgreementId']",
+  "generalNotifications": [
+    {
+      "id": "bank-guarantee-instrument-expired",
+      "name": "Bank Guarantee Instrument Expired",
+      "userPreferenceEnabled": false,
+      "manageable": false,
+      "deliveryOptions": [
+        {
+          "channel": "in-app-notification",
+          "channelSettings": "/bank-guarantee-instrument-expired/in-app-notification/in-app_channel-settings.json",
+          "isEnabledByDefault": true,
+          "isManageableByUser": false,
+          "routeInfo": {
+            "whereTo": "bank-guarantee-view",
+            "data": "{\"serviceAgreementId\":\"{{serviceAgreementId}}\",\"id\":\"{{event.applicationId}}\"}"
+          },
+          "engagementTemplates": [
+            {
+              "path": "/bank-guarantee-instrument-expired/in-app-notification/en_US/engagement-template.json",
+              "locale": "en_US"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

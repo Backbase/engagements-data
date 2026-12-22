@@ -1,0 +1,34 @@
+{
+  "eventClassName": "com.backbase.lending.tradefinance.bankguarantee.event.spec.v1.BankGuaranteeApplicationInternalRejectedEvent",
+  "id": "bank-guarantee-application-internal-rejected",
+  "eventBusinessName": "Bank Guarantee Application Internal Rejected",
+  "recipientType": "internal",
+  "extractor": "#this['contributorsIds']",
+  "serviceAgreementExtractor": "#this['serviceAgreementId']",
+  "generalNotifications": [
+    {
+      "id": "bank-guarantee-application-internal-rejected",
+      "name": "Bank Guarantee Application Internal Rejected",
+      "userPreferenceEnabled": false,
+      "manageable": false,
+      "deliveryOptions": [
+        {
+          "channel": "in-app-notification",
+          "channelSettings": "/bank-guarantee-application-internal-rejected/in-app-notification/in-app_channel-settings.json",
+          "isEnabledByDefault": true,
+          "isManageableByUser": false,
+          "routeInfo": {
+            "whereTo": "bank-guarantee-view",
+            "data": "{\"serviceAgreementId\":\"{{serviceAgreementId}}\",\"id\":\"{{event.applicationId}}\"}"
+          },
+          "engagementTemplates": [
+            {
+              "path": "/bank-guarantee-application-internal-rejected/in-app-notification/en_US/engagement-template.json",
+              "locale": "en_US"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
