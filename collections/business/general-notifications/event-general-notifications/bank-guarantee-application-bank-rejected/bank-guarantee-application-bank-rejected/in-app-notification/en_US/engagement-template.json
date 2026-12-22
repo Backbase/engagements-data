@@ -1,0 +1,4 @@
+{
+  "title": "Bank Guarantee rejected",
+  "body": "Hi {{{user.preferredName}}}, your Bank Guarantee {{event.applicationReference}} is rejected."
+}
