@@ -1,0 +1,33 @@
+{
+  "eventClassName": "com.backbase.engagement.event.spec.v1.EngagementStateChangedEvent",
+  "id": "engagement-lifecycle",
+  "eventBusinessName": "Engagement Lifecycle",
+  "recipientType": "internal",
+  "extractor": "#this['userInternalId']",
+  "generalNotifications": [
+    {
+      "id": "engagement-lifecycle",
+      "name": "Engagement Lifecycle",
+      "userPreferenceEnabled": false,
+      "manageable": true,
+      "deliveryOptions": [
+        {
+          "channel": "email",
+          "channelSettings": "/engagement-lifecycle/email/email_channel-settings.json",
+          "isEnabledByDefault": true,
+          "isManageableByUser": false,
+          "engagementTemplates": [
+            {
+              "content": {
+                "subject": "Engagement {{{event.engagementName}}} {{#eq event.state 'LIVE'}}launched{{/eq}}{{#eq event.state 'ENDED'}}ended{{/eq}}{{#eq event.state 'FORCED_ENDED'}}ended{{/eq}}{{#eq event.state 'PAUSED'}}paused{{/eq}}{{#eq event.state 'SCHEDULED'}}scheduled{{/eq}}{{#eq event.state 'ARCHIVED'}}archived{{/eq}} on {{ formatDate event.transitionedAt 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}",
+                "body": "file:/engagement-lifecycle/email/en_US/assets/email-engagement-lifecycle-template.html"
+              },
+              "templateName": "engagement-lifecycle-email",
+              "locale": "en_US"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

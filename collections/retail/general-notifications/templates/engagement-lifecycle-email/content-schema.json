@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Engagement Lifecycle",
+  "description": "Action event for email notifications when an engagement changes state",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "title": "Subject",
+      "type": "string",
+      "metadata": {
+        "placeholderText": "Enter a subject",
+        "renderingHint": "textarea",
+        "customErrorMessages": {
+          "required": "Please provide a subject"
+        }
+      },
+      "default": "Engagement {{{event.engagementName}}} {{#eq event.state 'LIVE'}}launched{{/eq}}{{#eq event.state 'ENDED'}}ended{{/eq}}{{#eq event.state 'FORCED_ENDED'}}ended{{/eq}}{{#eq event.state 'PAUSED'}}paused{{/eq}}{{#eq event.state 'SCHEDULED'}}scheduled{{/eq}}{{#eq event.state 'ARCHIVED'}}archived{{/eq}} on {{ formatDate event.transitionedAt 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}"
+    },
+    "body": {
+      "title": "Body",
+      "type": "string",
+      "metadata": {
+        "placeholderText": "Enter a body message",
+        "renderingHint": "textarea",
+        "customErrorMessages": {
+          "required": "Please provide a body text"
+        }
+      },
+      "default": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Engagement Lifecycle Notification</title>\n</head>\n<body>\n<div>\n  <p>Hello Marketing Team,</p>\n  <p>This is an automated notification regarding a Digital Engage engagement.</p>\n  <p>\n    <b>Engagement name:</b> {{event.engagementName}}<br/>\n    <b>Event type:</b> {{#eq event.state 'LIVE'}}Launched{{/eq}}{{#eq event.state 'ENDED'}}Ended{{/eq}}{{#eq event.state 'FORCED_ENDED'}}Ended{{/eq}}{{#eq event.state 'PAUSED'}}Paused{{/eq}}{{#eq event.state 'SCHEDULED'}}Scheduled{{/eq}}{{#eq event.state 'ARCHIVED'}}Archived{{/eq}}<br/>\n    {{#if event.channels}}<b>Channels:</b> {{#each event.channels}}{{#eq this 'BANNER'}}Banner{{/eq}}{{#eq this 'PUSH'}}Push{{/eq}}{{#eq this 'MESSAGE_CENTER'}}Message Center{{/eq}}{{#eq this 'OVERLAYS'}}Overlays{{/eq}}{{#eq this 'EMAIL'}}Email{{/eq}}{{#eq this 'WHATSAPP'}}WhatsApp{{/eq}}{{#unless @last}}, {{/unless}}{{/each}}<br/>{{/if}}\n    <b>Transitioned at:</b> {{ formatDate event.transitionedAt 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}<br/>\n    {{#if event.startDate}}<b>Start date and time:</b> {{ formatDate event.startDate 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}<br/>{{/if}}\n    {{#if event.endDate}}<b>End date and time:</b> {{ formatDate event.endDate 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}{{/if}}\n  </p>\n  <p>Please refer to the details above for the latest engagement status.</p>\n  <p>\n    Best regards,<br/>\n    Digital Engage Team\n  </p>\n</div>\n</body>\n</html>\n"
+    }
+  },
+  "required": [
+    "subject",
+    "body"
+  ]
+}

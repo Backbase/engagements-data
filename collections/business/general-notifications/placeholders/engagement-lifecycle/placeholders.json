@@ -1,0 +1,37 @@
+[
+  {
+    "name": "engagementLifecycle",
+    "placeholders": [
+      {
+        "name": "engagement-name",
+        "title": "Engagement Name",
+        "description": "Name of the engagement",
+        "value": "{{{event.engagementName}}}"
+      },
+      {
+        "name": "state",
+        "title": "State",
+        "description": "New state of the engagement (for example LIVE or ENDED)",
+        "value": "{{event.state}}"
+      },
+      {
+        "name": "transitioned-at",
+        "title": "Transitioned At",
+        "description": "Date and time of the state change, formatted in UTC",
+        "value": "{{ formatDate event.transitionedAt 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}"
+      },
+      {
+        "name": "start-date",
+        "title": "Start Date",
+        "description": "Start date and time of the engagement, formatted in UTC",
+        "value": "{{ formatDate event.startDate 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}"
+      },
+      {
+        "name": "end-date",
+        "title": "End Date",
+        "description": "End date and time of the engagement, formatted in UTC",
+        "value": "{{ formatDate event.endDate 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}"
+      }
+    ]
+  }
+]
