@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Engagement Lifecycle Notification</title>
+</head>
+<body>
+<div>
+  <p>Hello Marketing Team,</p>
+  <p>This is an automated notification regarding a Digital Engage engagement.</p>
+  <p>
+    <b>Engagement name:</b> {{event.engagementName}}<br/>
+    <b>Event type:</b> {{#eq event.state 'LIVE'}}Launched{{/eq}}{{#eq event.state 'ENDED'}}Ended{{/eq}}{{#eq event.state 'FORCED_ENDED'}}Ended{{/eq}}{{#eq event.state 'PAUSED'}}Paused{{/eq}}{{#eq event.state 'SCHEDULED'}}Scheduled{{/eq}}{{#eq event.state 'ARCHIVED'}}Archived{{/eq}}<br/>
+    {{#if event.channels}}<b>Channels:</b> {{#each event.channels}}{{#eq this 'BANNER'}}Banner{{/eq}}{{#eq this 'PUSH'}}Push{{/eq}}{{#eq this 'MESSAGE_CENTER'}}Message Center{{/eq}}{{#eq this 'OVERLAYS'}}Overlays{{/eq}}{{#eq this 'EMAIL'}}Email{{/eq}}{{#eq this 'WHATSAPP'}}WhatsApp{{/eq}}{{#unless @last}}, {{/unless}}{{/each}}<br/>{{/if}}
+    <b>Transitioned at:</b> {{ formatDate event.transitionedAt 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}<br/>
+    {{#if event.startDate}}<b>Start date and time:</b> {{ formatDate event.startDate 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}<br/>{{/if}}
+    {{#if event.endDate}}<b>End date and time:</b> {{ formatDate event.endDate 'MM/dd/yyyy, hh:mm a z' 'en' 'UTC' }}{{/if}}
+  </p>
+  <p>Please refer to the details above for the latest engagement status.</p>
+  <p>
+    Best regards,<br/>
+    Digital Engage Team
+  </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+    "name": "engagement-lifecycle-email",
+    "description": "Email template for Engagement Lifecycle general notification",
+    "title": "Engagement Lifecycle",
+    "engagement": "general-notification",
+    "channel": "email",
+    "placeholderGroups": [
+        "engagementLifecycle"
+    ]
+}
